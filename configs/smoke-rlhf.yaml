@@ -1,0 +1,13 @@
+extends: rlhf.yaml
+output: runs/smoke/rlhf
+run_id: smoke-rlhf
+initial_adapter: runs/smoke/sft/final
+rm_dir: runs/smoke/rm/final
+steps: 16
+max_new_tokens: 96
+max_length: 768
+rm_max_length: 768
+learning_rate: 0.00001
+kl_beta: 0.05
+save_steps: 2
+max_rollouts: 200

@@ -1,0 +1,3 @@
+extends: smoke-rm.yaml
+output: runs/smoke/rm-resume-check
+run_id: smoke-rm-resume-check

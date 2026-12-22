@@ -1,0 +1,11 @@
+{
+  "frozen": true,
+  "final_rm_dir": "D:\\projects\\Qwen-RLHF-Lab\\runs\\smoke-opt\\rm-res\\final",
+  "best_rm_dir": "D:\\projects\\Qwen-RLHF-Lab\\runs\\smoke-opt\\rm-res\\best",
+  "best_val_pairwise_accuracy": 0.6366666666666667,
+  "final_val_pairwise_accuracy": 0.6366666666666667,
+  "val_pairs_n": 300,
+  "rm_weights_sha256_final": "1e09d7e716819c772f9b2144d09658124dce7af1d255ff002c2f0ffbc87f7b42",
+  "training_data_sha256": "a041a694f2e706f7a80cb0554e479de5a8963cce0c7c0814a36f007ac104df9e",
+  "source": "Anthropic/hh-rlhf helpful-base (human preferences, MIT)"
+}

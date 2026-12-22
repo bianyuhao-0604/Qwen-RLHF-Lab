@@ -1,0 +1,3 @@
+extends: smoke-opt-rm.yaml
+output: runs/smoke-opt/rm-res
+run_id: smoke-opt-rm-res

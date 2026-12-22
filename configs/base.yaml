@@ -1,0 +1,35 @@
+model_id: "Qwen/Qwen2.5-0.5B-Instruct"
+revision: "7ae557604adf67be50417f59c2c2f167def9a775"
+model_path: "models/Qwen2.5-0.5B-Instruct"
+model_manifest: "manifests/model-manifest.json"
+dtype: "bfloat16"
+device: "cuda"
+seed: 42
+hh_repo: "Anthropic/hh-rlhf"
+hh_filename: "helpful-base/train.jsonl.gz"
+hh_revision: "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa"
+max_length: 768
+train_pairs: 6000
+val_pairs: 600
+near_dup_hamming: 4
+sft_min_chars: 20
+sft_max_chars: 1200
+sft_max_target_tokens: 256
+data_dir: "data/processed"
+test_data_dir: "data/test"
+manifest: "manifests/split.json"
+test_manifest: "manifests/test-manifest.json"
+test_overlap_threshold: 0.35
+rank: 8
+alpha: 16
+lora_dropout: 0.05
+dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+judge_model: ""
+judge_budget: 32
+judge_timeout: 40
+deterministic: true

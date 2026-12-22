@@ -1,0 +1,3 @@
+extends: smoke-rm.yaml
+output: runs/smoke-det/rm-resume
+run_id: smoke-rm-det-resume

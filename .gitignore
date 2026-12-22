@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+models/
+runs/
+data/raw/
+data/processed/*.jsonl
+data/test/*.jsonl
+.env
+*.tmp

@@ -1,0 +1,8 @@
+extends: rlhf.yaml
+output: runs/smoke-opt/rlhf-cont16
+run_id: smoke-opt-rlhf-cont16
+initial_adapter: runs/smoke-opt/sft/final
+rm_dir: runs/smoke-opt/rm/final
+steps: 16
+max_rollouts: 80
+save_steps: 4

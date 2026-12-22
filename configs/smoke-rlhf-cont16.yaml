@@ -1,0 +1,3 @@
+extends: smoke-rlhf.yaml
+output: runs/smoke-det/rlhf-cont
+run_id: smoke-rlhf-cont

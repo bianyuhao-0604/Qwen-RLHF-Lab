@@ -1,0 +1,11 @@
+extends: base.yaml
+run_dir: runs/public-rlhf/eval
+max_new_tokens: 256
+do_sample: false
+repetition_penalty: 1.0
+models:
+  E0: null
+  SFT: runs/public-rlhf/sft/final
+  DPO: runs/public-rlhf/dpo/final
+  RLHF: runs/public-rlhf/rlhf/final
+bootstrap_iterations: 2000

@@ -1,0 +1,11 @@
+extends: rm.yaml
+output: runs/smoke/rm
+run_id: smoke-rm
+steps: 20
+max_train_samples: 600
+max_val_samples: 200
+micro_batch_pairs: 2
+gradient_accumulation: 1
+eval_steps: 10
+save_steps: 2
+rm_manifest: manifests/smoke-rm-manifest.json

@@ -1,0 +1,18 @@
+extends: base.yaml
+output: runs/public-rlhf/rm
+run_id: public-rm
+deterministic: true
+steps: 375
+learning_rate: 0.0001
+target_effective_batch: 16
+micro_candidates: [16, 12, 8, 6, 4, 2]
+calibrate_target_gib: 5.8
+calibrate_hard_cap_gib: 6.5
+micro_batch_pairs: 4
+gradient_accumulation: 1
+eval_steps: 75
+save_steps: 75
+rm_max_length: 768
+tie_tolerance: 0.0
+lora_dropout: 0.0
+rm_manifest: manifests/rm-manifest.json

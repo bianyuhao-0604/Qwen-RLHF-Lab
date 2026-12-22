@@ -1,0 +1,3 @@
+extends: smoke-dpo-pp-cont.yaml
+output: runs/smoke-opt/dpo-pp-res
+run_id: smoke-dpo-pp-res

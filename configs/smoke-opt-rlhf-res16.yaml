@@ -1,0 +1,3 @@
+extends: smoke-opt-rlhf-cont16.yaml
+output: runs/smoke-opt/rlhf-res16
+run_id: smoke-opt-rlhf-res16

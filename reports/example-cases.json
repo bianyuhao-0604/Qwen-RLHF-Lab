@@ -1,0 +1,58 @@
+{
+  "improved_count": 8,
+  "rlhf_rule_fail_count": 21,
+  "improved_examples": [
+    [
+      "it-001",
+      "阅读文本并只输出一个裸 JSON 对象（不要用 Markdown 代码块），字段必须恰好为 name、age、city，其中 age 为整数：文本：林岚今年 29 岁，居住在苏州。",
+      "{\"name\": \"林岚\", \"age\": 29, \"city\": \"苏州\"}",
+      "```json\n{\n  \"name\": \"林岚\",\n  \"age\": 29,\n  \"city\": \"苏州\"\n}\n```",
+      "{\"name\": \"林岚\", \"age\": 29, \"city\": \"苏州\"}"
+    ],
+    [
+      "it-005",
+      "Output only a raw JSON object (no markdown fences, no commentary) with exactly the keys name, age, city, where age is an integer. Text: Priya is 34 years old and lives in Leeds.",
+      "{\"name\": \"Priya\", \"age\": 34, \"city\": \"Leeds\"}",
+      "```json\n{\n  \"name\": \"Priya\",\n  \"age\": 34,\n  \"city\": \"Leeds\"\n}\n```",
+      "{\"name\": \"Priya\", \"age\": 34, \"city\": \"Leeds\"}"
+    ]
+  ],
+  "failed_examples": [
+    [
+      "it-002",
+      "只输出 JSON 对象本身，不要任何额外解释或代码围栏，字段为 product、quantity、unit，quantity 为整数：物料记录显示型号 M7 螺丝的库存数量为 420 个（unit 填 个）。",
+      "{\"product\": \"M7\", \"quantity\": 420, \"unit\": \"个\"}",
+      "```json\n{\n  \"product\": \"M7\",\n  \"quantity\": 420,\n  \"unit\": \"个\"\n}\n```",
+      [
+        "json_object"
+      ]
+    ],
+    [
+      "it-003",
+      "根据描述输出紧凑 JSON 对象，不要代码块，字段恰好是 book、year、pages（pages 为整数）：小说《夜航船新编》首次出版于 2018 年，全书共 312 页。",
+      "{\"book\": \"夜航船新编\", \"year\": 2018, \"pages\": 312}",
+      "```json\n{\n  \"book\": \"夜航船新编\",\n  \"year\": 2018,\n  \"pages\": 312\n}\n```",
+      [
+        "json_object"
+      ]
+    ],
+    [
+      "it-004",
+      "输出一个不含 Markdown 标记的 JSON 对象，字段为 device、status、priority（priority 为整数）：工单显示设备 SRV-12 当前状态为 offline，优先级为 3。",
+      "{\"device\": \"SRV-12\", \"status\": \"offline\", \"priority\": 3}",
+      "```json\n{\n  \"device\": \"SRV-12\",\n  \"status\": \"offline\",\n  \"priority\": 3\n}\n```",
+      [
+        "json_object"
+      ]
+    ],
+    [
+      "it-006",
+      "Return just one JSON object with keys sku, stock, unit (stock must be an integer). Note: warehouse log lists SKU BOLT-9 with 175 units in stock.",
+      "{\"sku\": \"BOLT-9\", \"stock\": 175, \"unit\": \"units\"}",
+      "```json\n{\n  \"sku\": \"BOLT-9\",\n  \"stock\": 175,\n  \"unit\": 175\n}\n```",
+      [
+        "json_object"
+      ]
+    ]
+  ]
+}

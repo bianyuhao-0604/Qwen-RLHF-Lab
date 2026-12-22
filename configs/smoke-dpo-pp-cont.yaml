@@ -1,0 +1,8 @@
+extends: smoke-opt-dpo.yaml
+output: runs/smoke-opt/dpo-pp-cont
+run_id: smoke-dpo-pp-cont
+steps: 8
+max_train_samples: 300
+max_val_samples: 100
+eval_steps: 4
+save_steps: 4

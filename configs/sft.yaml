@@ -1,0 +1,19 @@
+extends: base.yaml
+output: runs/public-rlhf/sft
+run_id: public-b1-sft
+deterministic: true
+steps: 250
+learning_rate: 0.0001
+target_effective_batch: 16
+micro_candidates: [32, 24, 16, 12, 8, 4, 2]
+calibrate_target_gib: 5.8
+calibrate_hard_cap_gib: 6.5
+micro_batch_size: 8
+gradient_accumulation: 1
+eval_steps: 25
+save_steps: 50
+max_train_samples: 4500
+max_val_samples: 200
+lora_dropout: 0.05
+dropout: 0.05
+weight_decay: 0.0

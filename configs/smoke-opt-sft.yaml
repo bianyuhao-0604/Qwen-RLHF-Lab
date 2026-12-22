@@ -1,0 +1,9 @@
+extends: sft.yaml
+output: runs/smoke-opt/sft
+run_id: smoke-opt-sft
+steps: 20
+max_train_samples: 600
+max_val_samples: 64
+micro_candidates: [32, 16, 8, 4]
+eval_steps: 10
+save_steps: 5

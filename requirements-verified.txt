@@ -1,0 +1,18 @@
+# Verified runtime versions in D:\projects\Qwen-RLHF-Lab\.venv (Python 3.11.6).
+# torch 2.14.1+cu126 is NOT installed into this .venv: it is read-only reused from
+# D:\YOLO_Project\.venv\Lib\site-packages via sitecustomize.py in this .venv's site-packages
+# (appended to the END of sys.path so pinned transformers/peft here take precedence).
+# Do NOT modify D:\YOLO_Project\.venv. TRL, datasets, vLLM, flash-attn are intentionally NOT installed.
+torch==2.14.1+cu126
+transformers==4.46.3
+peft==0.13.2
+accelerate==1.1.1
+huggingface-hub==0.36.2
+tokenizers==0.20.3
+safetensors==0.8.0
+numpy==2.4.6
+pyyaml==6.0.5
+tqdm==4.70.2
+pytest==9.2.0
+requests==2.34.2
+fsspec==2026.9.0

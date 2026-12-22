@@ -1,0 +1,18 @@
+{
+  "steps": 200,
+  "x_first_last": [
+    1,
+    200
+  ],
+  "rm_reward_first10_mean": -3.455023031681776,
+  "rm_reward_last10_mean": -3.131941083446145,
+  "kl_sum_first10_mean": 0.04955295249819756,
+  "kl_sum_last10_mean": 3.0616903845220804,
+  "gen_tokens_first10_mean": 41.05,
+  "gen_tokens_last10_mean": 68.6125,
+  "rep3gram_max": 0.07122779297497597,
+  "cumulative_constant_groups_last": 0,
+  "skipped_rollouts_last": 0,
+  "policy_loss_first10_mean": 0.00022522732615470886,
+  "policy_loss_last10_mean": -0.00011280700564384461
+}

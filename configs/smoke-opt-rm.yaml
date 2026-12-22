@@ -1,0 +1,10 @@
+extends: rm.yaml
+output: runs/smoke-opt/rm
+run_id: smoke-opt-rm
+steps: 24
+max_train_samples: 1200
+max_val_samples: 300
+micro_candidates: [16, 8, 4, 2]
+eval_steps: 12
+save_steps: 4
+rm_manifest: manifests/smoke-opt-rm-manifest.json

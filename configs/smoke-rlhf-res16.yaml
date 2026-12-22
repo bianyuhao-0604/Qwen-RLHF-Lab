@@ -1,0 +1,3 @@
+extends: smoke-rlhf.yaml
+output: runs/smoke-det/rlhf-resume
+run_id: smoke-rlhf-resume

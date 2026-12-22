@@ -1,0 +1,7 @@
+extends: base.yaml
+run_dir: runs/smoke/eval-e0
+max_new_tokens: 192
+do_sample: false
+repetition_penalty: 1.0
+models:
+  E0: null

@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "dataset": "Anthropic/hh-rlhf",
+      "subset": "helpful-base/train.jsonl.gz",
+      "url": "https://huggingface.co/datasets/Anthropic/hh-rlhf/tree/09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa/helpful-base",
+      "revision": "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa",
+      "license": "MIT",
+      "reviewer_type": "human",
+      "raw_file_sha256": "518a5bf288456fc9f3b7c980c54116fba0c52f274d3f4d344675d83e4058f6f4",
+      "card_sha256": "f75f40db0268656ba07736ec8e59a9720c1910ce554c85354cec74b1c8bda175",
+      "license_note": "Dataset card declares license: mit and describes crowdworker human preference data meant for preference/reward model training. Card discourages SFT on PM chosen for dialogue agents; documented in DATA_CARD.md.",
+      "rubric_version": "hh-rlhf-helpful-base-human-pair-v1"
+    }
+  ],
+  "verified_at": "2026-12-21T09:42:58.055857+00:00",
+  "excluded_ai_labeled_datasets": [
+    "UltraFeedback (GPT-4 labels) not used as human preference"
+  ],
+  "model_license": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "license": "Apache-2.0"
+  }
+}

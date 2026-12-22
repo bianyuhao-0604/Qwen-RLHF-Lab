@@ -1,0 +1,19 @@
+extends: base.yaml
+output: runs/public-rlhf/dpo
+run_id: public-dpo
+initial_adapter: runs/public-rlhf/sft/final
+deterministic: true
+steps: 300
+learning_rate: 0.00001
+beta: 0.1
+target_effective_batch: 16
+micro_candidates: [16, 12, 8, 6, 4, 2]
+micro_batch_pairs: 4
+gradient_accumulation: 1
+max_train_samples: 6000
+max_val_samples: 600
+ref_precompute_chunk_seqs: 32
+eval_steps: 60
+save_steps: 60
+lora_dropout: 0.0
+disable_dropout: true

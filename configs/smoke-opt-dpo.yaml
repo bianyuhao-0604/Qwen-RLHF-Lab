@@ -1,0 +1,11 @@
+extends: dpo.yaml
+output: runs/smoke-opt/dpo
+run_id: smoke-opt-dpo
+initial_adapter: runs/smoke-opt/sft/final
+steps: 20
+max_train_samples: 800
+max_val_samples: 200
+micro_candidates: [16, 8, 4, 2]
+eval_steps: 10
+save_steps: 5
+learning_rate: 0.00001

@@ -1,0 +1,10 @@
+{
+  "frozen": true,
+  "rm_dir": "D:\\projects\\Qwen-RLHF-Lab\\runs\\smoke-det\\rm-resume\\final",
+  "rm_weights_sha256": "21188e13bee9dbca922262fcb5a99c08ada6676eec05ef27b1e6990bcaa3f8ce",
+  "rm_param_sha256": "041996948ea3604c632407c1e6252434898fddbf649d59b764a3b4161d896397",
+  "val_pairwise_accuracy": 0.6,
+  "val_pairs_n": 200,
+  "training_data_sha256": "789f861e00ca4352a492225fd08db8d02ee560c31701b2320449a46f16dc929b",
+  "source": "Anthropic/hh-rlhf helpful-base (human preferences, MIT)"
+}

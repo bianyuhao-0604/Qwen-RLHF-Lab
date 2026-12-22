@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-12-21T10:12:05.279435+00:00",
+  "split": "test",
+  "count": 56,
+  "rule_eval_count": 48,
+  "blind_only_count": 8,
+  "categories": {
+    "bullet_list": 8,
+    "concise_rewrite": 10,
+    "format_json": 10,
+    "numbered_steps": 8,
+    "open_helpfulness": 8,
+    "reference_qa": 12
+  },
+  "rubric_version": "test-if-helpful-v1",
+  "prompts_digest": "13632976cc9eb6b52a8cb77c583689116207caed1891ea4194ba386d0f15e7c9",
+  "file_sha256": "a627fa8d5bf0503af95ddbd7477dfaf16df32f2180b1b5bcc2e0032d393b9a84",
+  "overlap_with_public_train_val": {
+    "max_char4_jaccard": 0.2222,
+    "threshold": 0.35,
+    "pass": true,
+    "most_similar": {
+      "test_id": "it-056",
+      "public_sample": "i have to figure out my sources for a people i am writing. can you describe to me what is the difference between a prima"
+    },
+    "exact_normalized_overlap": 0,
+    "group_overlap": 0
+  },
+  "train_allowed": false,
+  "freeze_note": "Frozen independent self-authored test set. Never used for RM/DPO/RLHF training or hyperparameter selection."
+}
