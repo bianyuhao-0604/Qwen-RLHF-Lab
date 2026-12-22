@@ -47,6 +47,24 @@ $py = '.\.venv\Scripts\python.exe'
 
 RLHF 明确配置与核验：`kl_beta = 0.1`（k3 估计、按序列 token KL 求和进总奖励 `rm_score - kl_beta * kl_sum`），`P=4` prompt × `G=4` = 16 序列/rollout，`max_new_tokens=96`，`max_length=512`，`temperature=0.9`、`top_p=0.95`，`clip_epsilon=0.2`，lr 1e-5，每轮 1 次 on-policy 更新。初始 adapter 与 DPO 完全相同（B1 SFT final）；RM 与参考权重哈希训练前后不变（`rm_unchanged=true`、`reference_unchanged=true`）。
 
+## 4.1 多 seed 复核（2026-12-22，4 seeds：42 / 123 / 2024 / 999）
+
+在完全相同配置下（仅 `seed` 不同）新增 3 个种子完整重跑（配置 `configs/seeds/`，产物 `runs/seed<seed>/`，未触碰 `runs/public-rlhf/`），流水线**整体 exit code 0**（`runs/seed-runs.log`，约 4.5 小时）。汇总：`reports/multi-seed-summary.json`。
+
+| 指标（独立测试） | seed 42 | seed 123 | seed 2024 | seed 999 | mean ± std |
+|---|---:|---:|---:|---:|---:|
+| SFT 规则正确率（48 题） | 47.92% | 47.92% | 50.00% | 47.92% | 48.44% ± 1.04pp |
+| DPO 规则正确率 | 50.00% | 47.92% | 52.08% | 52.08% | 50.52% ± 1.99pp |
+| RLHF 规则正确率 | 56.25% | 50.00% | 50.00% | 47.92% | **51.04% ± 3.61pp** |
+| RLHF 指令遵循率（56 题） | 53.57% | 51.79% | 50.00% | 46.43% | **50.45% ± 3.05pp** |
+| RLHF − E0 规则差值（95% CI 均含 0） | +8.33pp | +2.08pp | +2.08pp | +0.00pp | **+3.13pp 均值** |
+| RM val pairwise accuracy | 74.17% | 72.00% | 72.00% | 73.50% | 72.92% ± 1.09pp |
+| DPO val 偏好准确率 | 65.33% | 65.17% | 65.17% | 65.17% | 65.21% ± 0.08pp |
+| RLHF 末 10 步平均生成长度 | 68.6 | 68.3 | 65.4 | 68.0 | 67.6 ± 1.5 tok |
+| RLHF 末 10 步 KL sum | 3.06 | 2.50 | 1.83 | 2.54 | 2.49 ± 0.50 |
+
+多 seed 结论：单 seed 的 +8.33pp 收窄为 +3.13pp 均值且 4 个 CI 全部含 0（**弱正趋势未确证**）；RLHF 均值居首但方差最大；长度/KL 漂移跨 seed 稳健复现。盲评仍为 seed 42 单 seed（132/132 对）。多 seed 相关提交 commit：`00cfb8dfca65b1411335c46a076a434da46954a2`。
+
 ## 5. 独立测试集指标对照表（56 题冻结测试，统一 greedy、`max_new_tokens=256`、seed 42）
 
 | 模型 | 规则正确率（48 题） | 指令遵循率（56 题） | JSON 合法率（10 题） | 中文/英文规则正确率 | 人工盲评胜率（相对 E0） | GPT 盲评胜率 |
@@ -78,7 +96,7 @@ $env:PYTHONPATH='src'; $env:PYTHONIOENCODING='utf-8'
 ## 7. 未完成项与下一条可执行命令
 
 未完成（如实列出）：
-- 真人盲评 132 对已填写并导入（人工胜率已实测）；GPT 胜率仍为“待测”。
+- 真人盲评 132 对已填写并导入（人工胜率已实测）；**多 seed 训练/规则评估复核已完成（4 seeds，见 4.1 节）**；GPT 胜率仍为“待测”。
 - GPT 独立盲评未调用（缺 `OPENAI_API_KEY` 与 `judge_model`），保持 `pending`。
 - 多 seed（2–3 seeds）复核、第二人工标注者一致性（Cohen kappa）、E3（许可 AI 标签 DPO）、经典 PPO（带价值网络）均**未运行**。
 
