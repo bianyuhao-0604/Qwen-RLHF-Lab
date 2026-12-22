@@ -126,10 +126,11 @@ $py = '.\.venv\Scripts\python.exe'
 | 模型 | 规则正确率（48 题） | 指令遵循率（56 题） | JSON 合法率（10 题） | 人工盲评胜率（相对 E0） |
 |---|---:|---:|---:|---|
 | E0 Baseline | 47.92% | 46.43% | 0% | N/A |
-| B1 SFT（250 步） | 47.92% | 42.86% | 40% | 待测（CSV 已导出待填） |
-| DPO（300 步） | 50.00% | 46.43% | 30% | 待测 |
-| RLHF（冻结人类 RM 驱动，200 步，kl_beta=0.1） | **56.25%** | **53.57%** | 30% | 待测 |
+| B1 SFT（250 步） | 47.92% | 42.86% | 40% | 37.78%（17/45；tie=0.5 口径 55.56%） |
+| DPO（300 步） | 50.00% | 46.43% | 30% | 23.26%（10/43；tie=0.5 口径 46.51%） |
+| RLHF（冻结人类 RM 驱动，200 步，kl_beta=0.1） | **56.25%** | **53.57%** | 30% | 27.27%（12/44；tie=0.5 口径 50.00%） |
 
 - RM 全量 600 对人工 val pairwise accuracy：**74.17%**（`r_c > r_r` 计 win，tie 容差 0.0 计入分母）。
+- **真实人工盲评已完成 132/132 对**（`reviewer_type=human`、`train_allowed=false`）。人工胜率与规则结论**不完全一致**：主口径 `win/(win+loss+tie)` 因平局计入分母不给分而偏向平局少的模型；对称 `tie=0.5` 口径下 SFT 相对 E0 略占优（55.56%），RLHF 与 E0 打平（50.00%），DPO 略低（46.51%）。GPT 保持 pending。
 - 小样本探索性结论：RLHF 相对 E0 规则正确率 +8.33pp 的 paired bootstrap 95% CI 为 [-6.25pp, +20.83pp]（包含 0），单 seed 42；GPT 未配 API 保持 pending（132 条）。
 - 完整曲线、典型案例和限制见 `reports/EXPERIMENT_REPORT.md`（含 `rlhf-reward.svg` / `rlhf-kl.svg`）、`MODEL_CARD.md` 与 `PROJECT_STATUS.md`。
