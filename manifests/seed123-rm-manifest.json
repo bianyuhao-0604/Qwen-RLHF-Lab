@@ -1,0 +1,15 @@
+{
+  "frozen": true,
+  "selected_rm_dir": "D:\\projects\\Qwen-RLHF-Lab\\runs\\seed123\\rm\\best",
+  "selected_variant": "best",
+  "selection_basis": "highest pairwise accuracy on frozen human val split only (test set never consulted)",
+  "best_val_pairwise_accuracy": 0.7233333333333334,
+  "final_val_pairwise_accuracy": 0.72,
+  "val_pairs_n": 600,
+  "tie_tolerance": 0.0,
+  "best_weights_sha256": "6436a790de19c8ee1c116fb353d50ab73ae26f1e45e8e4cb306feaa8489d2cb7",
+  "final_weights_sha256": "0b7776f2c2fa5c3e3e02de29b5b80513e2d596c0acbad3cd6ee29f40580b016f",
+  "selected_weights_sha256": "6436a790de19c8ee1c116fb353d50ab73ae26f1e45e8e4cb306feaa8489d2cb7",
+  "training_data_sha256": "5e2e491edead97fe44d6d2373f0648bd03b6f10d5da8b0c6f9d1db087c7e3bd7",
+  "source": "Anthropic/hh-rlhf helpful-base (human preferences, MIT)"
+}
