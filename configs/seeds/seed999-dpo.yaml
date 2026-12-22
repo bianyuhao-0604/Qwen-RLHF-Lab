@@ -1,0 +1,5 @@
+extends: ../dpo.yaml
+seed: 999
+output: runs/seed999/dpo
+run_id: seed999-dpo
+initial_adapter: runs/seed999/sft/final

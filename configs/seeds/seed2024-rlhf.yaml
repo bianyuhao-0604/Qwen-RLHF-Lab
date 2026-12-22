@@ -1,0 +1,6 @@
+extends: ../rlhf.yaml
+seed: 2024
+output: runs/seed2024/rlhf
+run_id: seed2024-rlhf
+initial_adapter: runs/seed2024/sft/final
+rm_dir: runs/seed2024/rm/best

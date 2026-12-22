@@ -1,0 +1,5 @@
+extends: ../rm.yaml
+seed: 2024
+output: runs/seed2024/rm
+run_id: seed2024-rm
+rm_manifest: manifests/seed2024-rm-manifest.json

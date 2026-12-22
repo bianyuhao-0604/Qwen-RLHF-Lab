@@ -1,0 +1,6 @@
+extends: ../rlhf.yaml
+seed: 999
+output: runs/seed999/rlhf
+run_id: seed999-rlhf
+initial_adapter: runs/seed999/sft/final
+rm_dir: runs/seed999/rm/final

@@ -1,0 +1,6 @@
+extends: ../rlhf.yaml
+seed: 123
+output: runs/seed123/rlhf
+run_id: seed123-rlhf
+initial_adapter: runs/seed123/sft/final
+rm_dir: runs/seed123/rm/best

@@ -1,0 +1,5 @@
+extends: ../rm.yaml
+seed: 999
+output: runs/seed999/rm
+run_id: seed999-rm
+rm_manifest: manifests/seed999-rm-manifest.json

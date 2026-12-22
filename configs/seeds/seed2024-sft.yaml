@@ -1,0 +1,4 @@
+extends: ../sft.yaml
+seed: 2024
+output: runs/seed2024/sft
+run_id: seed2024-sft

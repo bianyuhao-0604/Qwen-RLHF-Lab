@@ -1,0 +1,5 @@
+extends: ../dpo.yaml
+seed: 2024
+output: runs/seed2024/dpo
+run_id: seed2024-dpo
+initial_adapter: runs/seed2024/sft/final

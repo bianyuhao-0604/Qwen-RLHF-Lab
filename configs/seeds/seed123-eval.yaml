@@ -1,0 +1,9 @@
+extends: ../eval.yaml
+seed: 123
+run_dir: runs/seed123/eval
+run_id: seed123-eval
+models:
+  E0: null
+  SFT: runs/seed123/sft/final
+  DPO: runs/seed123/dpo/final
+  RLHF: runs/seed123/rlhf/final

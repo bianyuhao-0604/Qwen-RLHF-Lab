@@ -1,0 +1,4 @@
+extends: ../sft.yaml
+seed: 123
+output: runs/seed123/sft
+run_id: seed123-sft

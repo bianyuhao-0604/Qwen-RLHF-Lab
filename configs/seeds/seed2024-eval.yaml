@@ -1,0 +1,9 @@
+extends: ../eval.yaml
+seed: 2024
+run_dir: runs/seed2024/eval
+run_id: seed2024-eval
+models:
+  E0: null
+  SFT: runs/seed2024/sft/final
+  DPO: runs/seed2024/dpo/final
+  RLHF: runs/seed2024/rlhf/final
