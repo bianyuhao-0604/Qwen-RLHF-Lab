@@ -52,12 +52,13 @@ RLHF 明确配置与核验：`kl_beta = 0.1`（k3 估计、按序列 token KL �
 | 模型 | 规则正确率（48 题） | 指令遵循率（56 题） | JSON 合法率（10 题） | 中文/英文规则正确率 | 人工盲评胜率（相对 E0） | GPT 盲评胜率 |
 |---|---:|---:|---:|---|---|---|
 | E0 Baseline | 47.92%（23/48） | 46.43%（26/56） | 0%（0/10） | 37.50% / 58.33% | N/A | N/A |
-| B1 SFT | 47.92%（23/48） | 42.86%（24/56） | 40%（4/10） | 41.67% / 54.17% | **待测**（CSV 已导出，未填写） | **待测**（132 条 pending，未配 API） |
-| DPO | 50.00%（24/48） | 46.43%（26/56） | 30%（3/10） | 45.83% / 54.17% | **待测** | **待测**（132 条 pending） |
-| RLHF | **56.25%（27/48）** | **53.57%（30/56）** | 30%（3/10） | 54.17% / 58.33% | **待测** | **待测**（132 条 pending） |
+| B1 SFT | 47.92%（23/48） | 42.86%（24/56） | 40%（4/10） | 41.67% / 54.17% | **37.78%**（17/45；对称 55.56%） | **待测**（132 条 pending，未配 API） |
+| DPO | 50.00%（24/48） | 46.43%（26/56） | 30%（3/10） | 45.83% / 54.17% | **23.26%**（10/43；对称 46.51%） | **待测**（132 条 pending） |
+| RLHF | **56.25%（27/48）** | **53.57%（30/56）** | 30%（3/10） | 54.17% / 58.33% | **27.27%**（12/44；对称 50.00%） | **待测**（132 条 pending） |
 
 - 结果解释：RLHF 点估计最高（规则正确率相对 E0 +8.33pp、指令遵循 +7.14pp），但 paired bootstrap 95% CI 分别为 **[-6.25pp, +20.83pp]**、**[-5.36pp, +19.64pp]**（均跨 0），属小样本、单种子探索性正趋势。RM 训练奖励涨幅很小，且训练中观察到生成长度与局部重复率上升信号，已在报告如实分析。
-- 盲评文件：`runs/public-rlhf/eval/review-test.csv`（132 对，跳过 36 对 A==B 相同输出）；映射 `review-map-test.jsonl`（同目录，标注时不打开）。GPT 记录 `runs/public-rlhf/eval/judge-test.jsonl` 全部 `status="pending"`、`train_allowed=false`。
+- **人工盲评实测完成 132/132 对**（真实网页点击标注，已完成导入）：SFT win=17/loss=12/tie=16/invalid=0（`win/(win+loss+tie)`=37.78%，非平局 58.62%）；DPO win=10/loss=13/tie=20/invalid=0（23.26%，非平局 43.48%）；RLHF win=12/loss=12/tie=20/invalid=0（27.27%，非平局 50.00%）。全部 `feedback-human-test.jsonl` 为 `train_allowed=False`、`reviewer_type="human"`；独立按 CSV 与映射重算与 `metrics-test.json` 一致。人工胜率排名与规则点估计排名**不一致**（分析见报告 6.1 节）。本轮人工评估导入提交 commit：`81d318d8c52e7bda42a78452316f1d621443ba10`。
+- 盲评工具与文件：`tools/review_server.py`（本地标准库网页，端口 8766，已关闭服务）；完成标注表 `runs/public-rlhf/eval/review-test-labeled.csv`、草稿状态 `review-human-state.json`（在 runs 下本地保存，不入 git）。GPT 记录 `runs/public-rlhf/eval/judge-test.jsonl` 全部 `status="pending"`、`train_allowed=false`。
 
 ## 6. 最近一次运行命令、退出码与测试报告
 
@@ -71,13 +72,13 @@ RLHF 明确配置与核验：`kl_beta = 0.1`（k3 估计、按序列 token KL �
 cd D:\projects\Qwen-RLHF-Lab
 $env:PYTHONPATH='src'; $env:PYTHONIOENCODING='utf-8'
 .\.venv\Scripts\python.exe -m pytest -q
-# 实测结果：13 passed，exit code = 0（日志 runs/pytest-final.log）
+# 最近实测（补充盲评测试后）：15 passed，exit code = 0（日志 runs/pytest-after-human.log）
 ```
 
 ## 7. 未完成项与下一条可执行命令
 
 未完成（如实列出）：
-- 真人盲评 132 对测试对尚未填写，人工胜率保持“待测”。
+- 真人盲评 132 对已填写并导入（人工胜率已实测）；GPT 胜率仍为“待测”。
 - GPT 独立盲评未调用（缺 `OPENAI_API_KEY` 与 `judge_model`），保持 `pending`。
 - 多 seed（2–3 seeds）复核、第二人工标注者一致性（Cohen kappa）、E3（许可 AI 标签 DPO）、经典 PPO（带价值网络）均**未运行**。
 
