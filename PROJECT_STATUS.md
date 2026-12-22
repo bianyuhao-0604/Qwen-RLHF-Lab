@@ -1,11 +1,11 @@
 # 项目状态（PROJECT_STATUS）
 
-截至 2026-12-21，Qwen-RLHF-Lab 已按开发指南 B00–B07 完成：B00 环境/模型、B01 数据与冻结测试、B02 反馈与 GPT 边界、B03 SFT/RM、B04 DPO 与冻结 RM 驱动在线 RL（真实 RLHF）、B05 独立测试集评估（人工胜率待填、GPT pending）、B07 测试与文档整理。所有指标均来自实测落盘产物，无虚构数据。
+截至 2026-12-21，Qwen-RLHF-Lab 已按开发指南 B00–B07 完成：B00 环境/模型、B01 数据与冻结测试、B02 反馈与 GPT 边界、B03 SFT/RM、B04 DPO 与冻结 RM 驱动在线 RL（真实 RLHF）、B05 独立测试集评估（人工盲评已完成 132 对、GPT pending）、B07 测试与文档整理。所有指标均来自实测落盘产物，无虚构数据。
 
 ## 1. 路径、版本控制与环境
 
 - 工程绝对路径：`D:\projects\Qwen-RLHF-Lab`（独立新工程；`D:\pythonprojects\Qwen-Report-main` 与 `D:\YOLO_Project` 均未做任何修改）。
-- 本地 git：已在工程内 `git init`（branch `main`，仅本地提交，**未 push**）。代码与实验报告主提交 commit：`49c25e3fd220e00c1425fd20175154f91220ca3e`（PROJECT_STATUS 本身为紧随其后的独立状态提交，`git rev-parse HEAD` 可查最新干净提交，当前 `git status` 干净）。
+- 本地 git：已在工程内 `git init`（branch `main`，仅本地提交，**未 push**）。代码与实验报告主提交 commit：`32cb1577b2d8329b6970e39aa2e7bd0d5aee1c2b`（PROJECT_STATUS 本身为紧随其后的独立状态提交，`git rev-parse HEAD` 可查最新干净提交，当前 `git status` 干净）。
 - 解释器与 venv：Python **3.11.6**（`D:\projects\Qwen-RLHF-Lab\.venv\Scripts\python.exe`）。
   - venv 内固定安装 `transformers==4.46.3`、`peft==0.13.2`、`accelerate==1.1.1`、`huggingface-hub==0.36.2`、`tokenizers==0.20.3`、`safetensors==0.8.0`、`pytest==9.2.0` 等。
   - `torch==2.14.1+cu126` 通过本 venv `Lib/site-packages/sitecustomize.py` **只读复用** `D:\YOLO_Project\.venv\Lib\site-packages`（追加到 `sys.path` 末尾，不改动 YOLO 环境）。
@@ -63,7 +63,7 @@ RLHF 明确配置与核验：`kl_beta = 0.1`（k3 估计、按序列 token KL �
 | RLHF 末 10 步平均生成长度 | 68.6 | 68.3 | 65.4 | 68.0 | 67.6 ± 1.5 tok |
 | RLHF 末 10 步 KL sum | 3.06 | 2.50 | 1.83 | 2.54 | 2.49 ± 0.50 |
 
-多 seed 结论：单 seed 的 +8.33pp 收窄为 +3.13pp 均值且 4 个 CI 全部含 0（**弱正趋势未确证**）；RLHF 均值居首但方差最大；长度/KL 漂移跨 seed 稳健复现。盲评仍为 seed 42 单 seed（132/132 对）。多 seed 相关提交 commit：`00cfb8dfca65b1411335c46a076a434da46954a2`。
+多 seed 结论：单 seed 的 +8.33pp 收窄为 +3.13pp 均值且 4 个 CI 全部含 0（**弱正趋势未确证**）；RLHF 均值居首但方差最大；长度/KL 漂移跨 seed 稳健复现。盲评仍为 seed 42 单 seed（132/132 对）。多 seed 相关提交 commit：`50d95a8f2caed375a5919f3002717cb812ef72ad`。
 
 ## 5. 独立测试集指标对照表（56 题冻结测试，统一 greedy、`max_new_tokens=256`、seed 42）
 
@@ -75,7 +75,7 @@ RLHF 明确配置与核验：`kl_beta = 0.1`（k3 估计、按序列 token KL �
 | RLHF | **56.25%（27/48）** | **53.57%（30/56）** | 30%（3/10） | 54.17% / 58.33% | **27.27%**（12/44；对称 50.00%） | **待测**（132 条 pending） |
 
 - 结果解释：RLHF 点估计最高（规则正确率相对 E0 +8.33pp、指令遵循 +7.14pp），但 paired bootstrap 95% CI 分别为 **[-6.25pp, +20.83pp]**、**[-5.36pp, +19.64pp]**（均跨 0），属小样本、单种子探索性正趋势。RM 训练奖励涨幅很小，且训练中观察到生成长度与局部重复率上升信号，已在报告如实分析。
-- **人工盲评实测完成 132/132 对**（真实网页点击标注，已完成导入）：SFT win=17/loss=12/tie=16/invalid=0（`win/(win+loss+tie)`=37.78%，非平局 58.62%）；DPO win=10/loss=13/tie=20/invalid=0（23.26%，非平局 43.48%）；RLHF win=12/loss=12/tie=20/invalid=0（27.27%，非平局 50.00%）。全部 `feedback-human-test.jsonl` 为 `train_allowed=False`、`reviewer_type="human"`；独立按 CSV 与映射重算与 `metrics-test.json` 一致。人工胜率排名与规则点估计排名**不一致**（分析见报告 6.1 节）。本轮人工评估导入提交 commit：`81d318d8c52e7bda42a78452316f1d621443ba10`。
+- **人工盲评实测完成 132/132 对**（真实网页点击标注，已完成导入）：SFT win=17/loss=12/tie=16/invalid=0（`win/(win+loss+tie)`=37.78%，非平局 58.62%）；DPO win=10/loss=13/tie=20/invalid=0（23.26%，非平局 43.48%）；RLHF win=12/loss=12/tie=20/invalid=0（27.27%，非平局 50.00%）。全部 `feedback-human-test.jsonl` 为 `train_allowed=False`、`reviewer_type="human"`；独立按 CSV 与映射重算与 `metrics-test.json` 一致。人工胜率排名与规则点估计排名**不一致**（分析见报告 6.1 节）。本轮人工评估导入提交 commit：`28bf1ed51566fc4717bc47c72d15da8d7584e609`。
 - 盲评工具与文件：`tools/review_server.py`（本地标准库网页，端口 8766，已关闭服务）；完成标注表 `runs/public-rlhf/eval/review-test-labeled.csv`、草稿状态 `review-human-state.json`（在 runs 下本地保存，不入 git）。GPT 记录 `runs/public-rlhf/eval/judge-test.jsonl` 全部 `status="pending"`、`train_allowed=false`。
 
 ## 6. 最近一次运行命令、退出码与测试报告
