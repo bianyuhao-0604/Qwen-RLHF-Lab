@@ -88,8 +88,14 @@ def summarize_predictions(config, run_dir=None):
     human_reviews = read_jsonl(human_path) if human_path.exists() else []
     judge_path = out_dir / "judge-test.jsonl"
     judge_reviews = read_jsonl(judge_path) if judge_path.exists() else []
-    human_rel = compute_relative_win_rates(preds, human_reviews, baseline="E0", source="human") if human_reviews else {}
-    gpt_rel = compute_relative_win_rates(preds, judge_reviews, baseline="E0", source="gpt") if judge_reviews else {}
+    bootstrap_iterations = config.get("bootstrap_iterations", 0)
+    seed = config.get("seed", 42)
+    human_rel = compute_relative_win_rates(
+        preds, human_reviews, baseline="E0", source="human",
+        bootstrap_iterations=bootstrap_iterations, seed=seed) if human_reviews else {}
+    gpt_rel = compute_relative_win_rates(
+        preds, judge_reviews, baseline="E0", source="gpt",
+        bootstrap_iterations=bootstrap_iterations, seed=seed) if judge_reviews else {}
     gpt_pending = sum(1 for r in judge_reviews if r.get("status") != "complete") if judge_reviews else 0
 
     for m in result:

@@ -165,6 +165,35 @@ def test_blind_review_mapping_restore_and_tie_invalid(tmp_path):
         import_human_review(tmp_path / "review-map-test.jsonl", tmp_path / "review-bad.csv", tmp_path / "other.jsonl")
 
 
+def test_blind_win_rate_bootstrap_tie_invalid_and_deterministic():
+    labels = ["A", "tie", "B", "invalid"]
+    reviews = [{"evaluation": True, "pair_models": ["E0", "M1"], "label": label,
+                "reviewer_type": "human", "train_allowed": False} for label in labels]
+    first = compute_relative_win_rates([], reviews, baseline="E0", source="human",
+                                       bootstrap_iterations=200, seed=7)["M1"]
+    second = compute_relative_win_rates([], reviews, baseline="E0", source="human",
+                                        bootstrap_iterations=200, seed=7)["M1"]
+    assert first == second
+    assert (first["win"], first["loss"], first["tie"], first["invalid"]) == (1, 1, 1, 1)
+    assert first["n_decided"] == 3
+    assert first["win_rate"] == pytest.approx(1 / 3)
+    assert first["win_rate_tie_half"] == pytest.approx(0.5)
+    for key in ("win_rate_ci95", "win_rate_tie_half_ci95"):
+        low, high = first[key]
+        assert 0.0 <= low <= high <= 1.0
+
+
+def test_blind_win_rate_bootstrap_without_valid_pairs():
+    reviews = [{"evaluation": True, "pair_models": ["E0", "M1"], "label": "invalid",
+                "reviewer_type": "human", "train_allowed": False}]
+    entry = compute_relative_win_rates([], reviews, baseline="E0", source="human",
+                                       bootstrap_iterations=200, seed=7)["M1"]
+    assert entry["n_decided"] == 0 and entry["invalid"] == 1
+    assert entry["win_rate"] == "待测" and entry["win_rate_tie_half"] == "待测"
+    assert entry["win_rate_ci95"] == [None, None]
+    assert entry["win_rate_tie_half_ci95"] == [None, None]
+
+
 def _mock_resp(obj):
     from types import SimpleNamespace
     return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(obj) if isinstance(obj, dict) else obj))],

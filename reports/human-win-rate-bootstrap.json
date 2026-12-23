@@ -1,0 +1,73 @@
+{
+  "source": "runs\\public-rlhf\\eval\\feedback-human-test.jsonl",
+  "source_sha256": "4cf25e73803eea827763aa98f847970e0df3eed5b0038b9d64ee889b7bfd4170",
+  "review_count": 132,
+  "train_allowed": false,
+  "baseline": "E0",
+  "bootstrap": {
+    "iterations": 2000,
+    "seed": 42,
+    "unit": "pair",
+    "confidence_level": 0.95,
+    "invalid": "excluded from resampling and both denominators"
+  },
+  "models": {
+    "DPO": {
+      "baseline": "E0",
+      "model": "DPO",
+      "win": 10,
+      "loss": 13,
+      "tie": 20,
+      "invalid": 0,
+      "n_decided": 43,
+      "win_rate": 0.23255813953488372,
+      "win_rate_tie_half": 0.46511627906976744,
+      "win_rate_ci95": [
+        0.11627906976744186,
+        0.37209302325581395
+      ],
+      "win_rate_tie_half_ci95": [
+        0.36046511627906974,
+        0.5697674418604651
+      ]
+    },
+    "RLHF": {
+      "baseline": "E0",
+      "model": "RLHF",
+      "win": 12,
+      "loss": 12,
+      "tie": 20,
+      "invalid": 0,
+      "n_decided": 44,
+      "win_rate": 0.2727272727272727,
+      "win_rate_tie_half": 0.5,
+      "win_rate_ci95": [
+        0.13636363636363635,
+        0.4090909090909091
+      ],
+      "win_rate_tie_half_ci95": [
+        0.38636363636363635,
+        0.6136363636363636
+      ]
+    },
+    "SFT": {
+      "baseline": "E0",
+      "model": "SFT",
+      "win": 17,
+      "loss": 12,
+      "tie": 16,
+      "invalid": 0,
+      "n_decided": 45,
+      "win_rate": 0.37777777777777777,
+      "win_rate_tie_half": 0.5555555555555556,
+      "win_rate_ci95": [
+        0.24444444444444444,
+        0.5111111111111111
+      ],
+      "win_rate_tie_half_ci95": [
+        0.43333333333333335,
+        0.6666666666666666
+      ]
+    }
+  }
+}

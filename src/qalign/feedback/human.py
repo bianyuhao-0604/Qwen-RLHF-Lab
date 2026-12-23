@@ -114,7 +114,31 @@ def win_rate_from_labels(labels):
             "win_rate_tie_half": ((w + 0.5 * t) / decided) if decided else "待测"}
 
 
-def compute_relative_win_rates(predictions, reviews, baseline="E0", source="human"):
+def _bootstrap_win_rate_cis(labels, iterations, seed):
+    if not iterations:
+        return {}
+    valid = [x for x in labels if x != "invalid"]
+    if not valid:
+        return {"win_rate_ci95": [None, None], "win_rate_tie_half_ci95": [None, None]}
+    primary = [1.0 if x == "win" else 0.0 for x in valid]
+    tie_half = [1.0 if x == "win" else 0.5 if x == "tie" else 0.0 for x in valid]
+    rng = random.Random(seed)
+    n = len(valid)
+    primary_boots, tie_half_boots = [], []
+    for _ in range(iterations):
+        indices = [rng.randrange(n) for _ in range(n)]
+        primary_boots.append(sum(primary[i] for i in indices) / n)
+        tie_half_boots.append(sum(tie_half[i] for i in indices) / n)
+    primary_boots.sort()
+    tie_half_boots.sort()
+    lo = int(0.025 * (iterations - 1))
+    hi = int(0.975 * (iterations - 1))
+    return {"win_rate_ci95": [primary_boots[lo], primary_boots[hi]],
+            "win_rate_tie_half_ci95": [tie_half_boots[lo], tie_half_boots[hi]]}
+
+
+def compute_relative_win_rates(predictions, reviews, baseline="E0", source="human",
+                               bootstrap_iterations=0, seed=42):
     """Win rates of each compared model relative to `baseline`.
 
     Label convention for stored records: label 'A' means model_a (pair_models[0]) is preferred,
@@ -145,5 +169,6 @@ def compute_relative_win_rates(predictions, reviews, baseline="E0", source="huma
             winner_model = m_a if label == "A" else m_b
             outcome = "win" if winner_model == other else "loss"
         by_other.setdefault(other, []).append(outcome)
-    return {other: {"baseline": baseline, "model": other, **win_rate_from_labels(labels)}
+    return {other: {"baseline": baseline, "model": other, **win_rate_from_labels(labels),
+                    **_bootstrap_win_rate_cis(labels, bootstrap_iterations, seed)}
             for other, labels in sorted(by_other.items())}

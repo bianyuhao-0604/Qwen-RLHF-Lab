@@ -1,6 +1,6 @@
 # 交接说明（HANDOFF）
 
-> 本文件面向"接手继续完善项目的 AI 助手 / 本人"。先读 `PROJECT_STATUS.md`（完整状态与实测指标），再读本文件的待办清单。更新：`e4c3c02`（2026-12-22，已推送 GitHub）。
+> 本文件面向"接手继续完善项目的 AI 助手 / 本人"。先读 `PROJECT_STATUS.md`（完整状态与实测指标），再读本文件的待办清单。更新：2026-12-23（T3 完成；本地提交见 git log）。
 
 ## 0. 工程速查
 
@@ -19,7 +19,8 @@
 - B00–B07 全链路：公开真人偏好（HH-RLHF MIT）→ 独立 RM（600 对 val pairwise **74.17%**，4-seed 72.92%±1.09pp）→ 冻结 RM 驱动在线 RLHF（**200 真实优化步**，kl_beta=0.1，多 prompt P=4×G=4）→ DPO 对照（val 65.21%±0.08pp），同一 B1 SFT 起点公平对比。
 - 独立 56 题冻结测试集 + 规则检查器 + 真人盲评 **132/132 对**（SFT 37.78% / DPO 23.26% / RLHF 27.27%，`win/(win+loss+tie)` 口径；对称 tie=0.5 口径 SFT 55.56% / RLHF 50.00% / DPO 46.51%）。
 - 多 seed 复核（42/123/2024/999）：RLHF−E0 规则差值均值 **+3.13pp、4 个 CI 全部含 0**（弱正趋势未确证）；长度/KL 漂移 4 seeds 全部复现。
-- 15 项 pytest 全绿；作者邮箱已统一为 GitHub noreply 并推送。
+- T3 人工盲评胜率 bootstrap 95% CI 已完成：两种口径按 pair 重抽样 2000 次，结果 `reports/human-win-rate-bootstrap.json`，复现 `& $py tools/bootstrap_human_win_rates.py --config configs/eval.yaml`；对称口径三个 CI 均含 50%。
+- 17 项 pytest 全绿；作者邮箱已统一为 GitHub noreply 并推送。
 
 ## 2. 待办清单（按推荐优先级；预估为 8GB 单卡耗时）
 
@@ -32,10 +33,6 @@
 ### T2 双人人工标注一致性（Cohen kappa）— 半天（人工部分）
 - 用 `& $py -m qalign.cli human-export --config configs/eval.yaml --pairs E0:SFT,E0:DPO,E0:RLHF --output runs/public-rlhf/eval/review-second.csv` 给第二人导出（或复用现有 132 对，建议其子集 40 对），网页工具 `tools/review_server.py`（`--port 8767 --eval-dir runs/public-rlhf/eval` 注意输出文件命名冲突，可先复制 review-test.csv 为另一名字）。
 - 验收：计算两人离散标签一致率与 Cohen kappa，写入报告 6.1 节第 5 条限制处；第二人标注同样 `train_allowed=false`。
-
-### T3 盲评胜率的 bootstrap 置信区间 — 1–2 小时（纯代码）
-- 为每个模型的 `win_rate`（主口径与 tie=0.5 口径）加配对 bootstrap 95% CI（复用 `src/qalign/evaluation/metrics.py: paired_bootstrap_diff` 思路，按 pair 重抽样）。
-- 验收：报告 6.1 节表格增加 CI 列；新增/更新 pytest 覆盖 tie/invalid 处理。
 
 ### T4 kl_beta 消融（回应已复现的 reward hacking 信号）— 每档约 40–50 分钟 × 3 档
 - 复制 `configs/seeds/seed123-rlhf.yaml` 模式，新建 `configs/ablation/klbeta{0.02,0.05,0.1}-*.yaml`：`output: runs/klbeta<X>/rlhf`、`initial_adapter: runs/seed123/sft/final`（固定用 seed123 的 SFT 起点，只变 kl_beta）、`rm_dir: runs/seed123/rm/final`；评估用对应 `run_dir: runs/klbeta<X>/eval`，models 指向 seed123 的 SFT/DPO + 本档 RLHF。

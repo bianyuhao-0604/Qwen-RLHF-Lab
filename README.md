@@ -115,7 +115,7 @@ $py = '.\.venv\Scripts\python.exe'
 - 同一冻结 `data/test/prompts.jsonl`（56 题：28 中 + 28 英，48 题可规则核验 + 8 题开放盲评）同一 `generation_config`（greedy，`max_new_tokens=256`，seed 42）。
 - 高吞吐显存控制：`sdpa` + bf16 + TF32；SFT/RM/RLHF 取主干 `last_hidden_state` 后按目标 token 分片过冻结 `lm_head`（避免 151k 词表全批 float32 logits 撑爆 8GB）；标定前按 token 预算剔除超大候选，实测峰值 `max_memory_allocated` 控制在约 5.1–5.9 GiB。DPO 离线缓存 ref logp 并逐对 backward。
 - `rule_correct_rate`：在 48 个 `rule_eval=true` 题上通过全部确定性约束的比例；`instruction_pass_rate`：全 56 题显式约束通过率；`json_valid_rate`：JSON 题合法对象率。
-- 人工盲评：A/B 随机交换、不显示模型名、映射单独存 `review-map-test.jsonl`；胜率 `win/(win+loss+tie)` 同时报告 tie 数与 tie=0.5 口径；`invalid` 单列。未填时保持“待测”。
+- 人工盲评：A/B 随机交换、不显示模型名、映射单独存 `review-map-test.jsonl`；胜率 `win/(win+loss+tie)` 同时报告 tie 数与 tie=0.5 口径；`invalid` 单列。未填时保持“待测”。两种口径均提供按 pair 重抽样 2000 次的 95% CI（`tools/bootstrap_human_win_rates.py`，结果见 `reports/human-win-rate-bootstrap.json`）。
 - GPT 评估：两次顺序交换一致才计为 `complete`；不一致记 `disagreement`，超时/非法 JSON/越界分数记 `error`，均不计入胜负分母。
 - 训练 loss 和 RL 训练中的 RM 奖励/KL 只是训练诊断；结论以独立冻结测试集指标与盲评为准。
 
@@ -131,6 +131,6 @@ $py = '.\.venv\Scripts\python.exe'
 | RLHF（冻结人类 RM 驱动，200 步，kl_beta=0.1） | **51.04% ± 3.61pp** | **50.45% ± 3.05pp** | 30.0% ± 8.2pp | 27.27%（12/44；tie=0.5 口径 50.00%，seed 42 单 seed 盲评） |
 
 - RM 全量 600 对人工 val pairwise accuracy：**74.17%**（`r_c > r_r` 计 win，tie 容差 0.0 计入分母）。
-- **真实人工盲评已完成 132/132 对**（`reviewer_type=human`、`train_allowed=false`）。人工胜率与规则结论**不完全一致**：主口径 `win/(win+loss+tie)` 因平局计入分母不给分而偏向平局少的模型；对称 `tie=0.5` 口径下 SFT 相对 E0 略占优（55.56%），RLHF 与 E0 打平（50.00%），DPO 略低（46.51%）。GPT 保持 pending。
+- **真实人工盲评已完成 132/132 对**（`reviewer_type=human`、`train_allowed=false`）。人工胜率与规则结论**不完全一致**：主口径 `win/(win+loss+tie)` 因平局计入分母不给分而偏向平局少的模型；对称 `tie=0.5` 口径下 SFT 相对 E0 略占优（55.56%），RLHF 与 E0 打平（50.00%），DPO 略低（46.51%）。按 pair bootstrap 2000 次的主口径 95% CI 为 SFT `[24.44%, 51.11%]`、DPO `[11.63%, 37.21%]`、RLHF `[13.64%, 40.91%]`；对称口径依次 `[43.33%, 66.67%]`、`[36.05%, 56.98%]`、`[38.64%, 61.36%]`，均包含 50%。GPT 保持 pending。
 - **多 seed 复核（4 seeds：42/123/2024/999）**：RLHF 相对 E0 规则正确率差值均值 **+3.13pp**，4 个 seed 的 95% CI 全部包含 0——准确结论是**弱正趋势、统计未确证**（单 seed 42 的 +8.33pp 属种子偏乐观）。RLHF 4-seed 均值仍居首但方差最大；生成长度约 41→68 token 与 KL 0.05→约 2.5 的漂移在 4 个 seed 全部复现（reward hacking 风险信号）。人工盲评为 seed 42 单 seed（132/132 对已完成）；GPT 未配 API 保持 pending（132 条）。详见 `reports/EXPERIMENT_REPORT.md` 5.1 节与 `reports/multi-seed-summary.json`。
 - 完整曲线、典型案例和限制见 `reports/EXPERIMENT_REPORT.md`（含 `rlhf-reward.svg` / `rlhf-kl.svg`）、`MODEL_CARD.md` 与 `PROJECT_STATUS.md`。

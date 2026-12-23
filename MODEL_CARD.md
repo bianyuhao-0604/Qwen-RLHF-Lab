@@ -54,7 +54,7 @@
 | DPO（人类偏好） | 50.52% ± 1.99pp（4 seeds） | 47.77% ± 1.71pp | 37.5% ± 9.6pp | seed42 单 seed：中 45.83% / 英 54.17% | **23.26%**（10/43；tie=0.5 口径 46.51%，seed 42 单 seed 盲评） | 待测（132 条 pending） | 300 步，4.62 GiB |
 | RLHF（人类 RM 驱动） | **51.04% ± 3.61pp（4 seeds，均值居首、方差最大）** | **50.45% ± 3.05pp** | 30.0% ± 8.2pp | seed42 单 seed：中 54.17% / 英 58.33% | **27.27%**（12/44；tie=0.5 口径 50.00%，seed 42 单 seed 盲评） | 待测（132 条 pending） | 200 步，5.89 GiB |
 
-> 注：RLHF 训练中的 RM 平均奖励、KL 属于**训练诊断**，RM 奖励上涨不等于泛化提升；上表只看未参与训练的独立测试集。人工盲评已完成全部 132/132 对（`reviewer_type=human`、`train_allowed=false`；主列指南口径 `win/(win+loss+tie)` 平局计入分母不给分，括号内补充对称 `tie=0.5` 口径）。人工胜率与规则排名不一致（规则点估计 RLHF 最高，人工盲评对称口径 SFT 略偏好、RLHF 与 E0 打平），详见 `reports/EXPERIMENT_REPORT.md` 6.1 节。**多 seed 复核（4 seeds）**：RLHF−E0 规则正确率差值均值 +3.13pp、4 个 seed 的 95% CI 全部含 0（弱正趋势未确证）；训练侧长度/KL 漂移在 4 seeds 全部复现（5.1 节）。
+> 注：RLHF 训练中的 RM 平均奖励、KL 属于**训练诊断**，RM 奖励上涨不等于泛化提升；上表只看未参与训练的独立测试集。人工盲评已完成全部 132/132 对（`reviewer_type=human`、`train_allowed=false`；主列指南口径 `win/(win+loss+tie)` 平局计入分母不给分，括号内补充对称 `tie=0.5` 口径）。按 pair bootstrap 2000 次的主口径 95% CI：SFT `[24.44%, 51.11%]`、DPO `[11.63%, 37.21%]`、RLHF `[13.64%, 40.91%]`；对称口径依次 `[43.33%, 66.67%]`、`[36.05%, 56.98%]`、`[38.64%, 61.36%]`，均包含 50%。人工胜率与规则排名不一致（规则点估计 RLHF 最高，人工盲评对称口径 SFT 略偏好、RLHF 与 E0 打平），详见 `reports/EXPERIMENT_REPORT.md` 6.1 节与 `reports/human-win-rate-bootstrap.json`。**多 seed 复核（4 seeds）**：RLHF−E0 规则正确率差值均值 +3.13pp、4 个 seed 的 95% CI 全部含 0（弱正趋势未确证）；训练侧长度/KL 漂移在 4 seeds 全部复现（5.1 节）。
 
 ## 5. 预期用途、限制与风险
 

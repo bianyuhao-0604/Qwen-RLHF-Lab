@@ -76,6 +76,7 @@ RLHF 明确配置与核验：`kl_beta = 0.1`（k3 估计、按序列 token KL �
 
 - 结果解释：RLHF 点估计最高（规则正确率相对 E0 +8.33pp、指令遵循 +7.14pp），但 paired bootstrap 95% CI 分别为 **[-6.25pp, +20.83pp]**、**[-5.36pp, +19.64pp]**（均跨 0），属小样本、单种子探索性正趋势。RM 训练奖励涨幅很小，且训练中观察到生成长度与局部重复率上升信号，已在报告如实分析。
 - **人工盲评实测完成 132/132 对**（真实网页点击标注，已完成导入）：SFT win=17/loss=12/tie=16/invalid=0（`win/(win+loss+tie)`=37.78%，非平局 58.62%）；DPO win=10/loss=13/tie=20/invalid=0（23.26%，非平局 43.48%）；RLHF win=12/loss=12/tie=20/invalid=0（27.27%，非平局 50.00%）。全部 `feedback-human-test.jsonl` 为 `train_allowed=False`、`reviewer_type="human"`；独立按 CSV 与映射重算与 `metrics-test.json` 一致。人工胜率排名与规则点估计排名**不一致**（分析见报告 6.1 节）。本轮人工评估导入提交 commit：`28bf1ed51566fc4717bc47c72d15da8d7584e609`。
+- **人工盲评胜率 bootstrap 95% CI（按 pair 重抽样 2000 次，seed=42）**：主口径 SFT `[24.44%, 51.11%]`、DPO `[11.63%, 37.21%]`、RLHF `[13.64%, 40.91%]`；对称 tie=0.5 口径依次 `[43.33%, 66.67%]`、`[36.05%, 56.98%]`、`[38.64%, 61.36%]`，三者均包含 50%。完整结果与输入哈希见 `reports/human-win-rate-bootstrap.json`；复现命令 `python tools/bootstrap_human_win_rates.py --config configs/eval.yaml`，只读正式评估目录。
 - 盲评工具与文件：`tools/review_server.py`（本地标准库网页，端口 8766，已关闭服务）；完成标注表 `runs/public-rlhf/eval/review-test-labeled.csv`、草稿状态 `review-human-state.json`（在 runs 下本地保存，不入 git）。GPT 记录 `runs/public-rlhf/eval/judge-test.jsonl` 全部 `status="pending"`、`train_allowed=false`。
 
 ## 6. 最近一次运行命令、退出码与测试报告
@@ -90,7 +91,7 @@ RLHF 明确配置与核验：`kl_beta = 0.1`（k3 估计、按序列 token KL �
 cd D:\projects\Qwen-RLHF-Lab
 $env:PYTHONPATH='src'; $env:PYTHONIOENCODING='utf-8'
 .\.venv\Scripts\python.exe -m pytest -q
-# 最近实测（补充盲评测试后）：15 passed，exit code = 0（日志 runs/pytest-after-human.log）
+# 最近实测（T3 胜率 bootstrap CI）：17 passed，exit code = 0（2026-12-23）
 ```
 
 ## 7. 未完成项与下一条可执行命令
